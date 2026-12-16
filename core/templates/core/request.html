@@ -1,0 +1,53 @@
+{% extends 'core/base.html' %}
+{% block title %}Request Blood{% endblock %}
+{% block content %}
+
+  <div class="px-3 px-md-5 mt-4" style="max-width: 760px;">
+    <h2 class="fw-bold">Create a blood request</h2>
+    <p class="muted mb-4">Share essential details to help donors respond.</p>
+
+    {% if submitted %}
+      <div class="alert alert-success">
+        Request submitted for {{ submitted.patient_name }} ({{ submitted.blood_group }}, {{ submitted.units }} unit{{ submitted.units|pluralize }}).
+      </div>
+
+      <h5 class="fw-bold mt-4 mb-3">Available {{ submitted.blood_group }} donors ({{ matches|length }})</h5>
+      {% for d in matches %}
+        <div class="soft-box donor-card d-flex align-items-center">
+          <div class="blood-badge">{{ d.blood_group }}</div>
+          <div class="ms-3 flex-grow-1">
+            <div class="fw-bold">{{ d.name }} • {{ d.upazila }}, {{ d.district }}</div>
+            <div class="muted">{{ d.area }} • {{ d.mobile }}</div>
+          </div>
+          <span class="available">Available</span>
+        </div>
+      {% empty %}
+        <p class="muted">No available donors for this blood group right now.</p>
+      {% endfor %}
+      <hr class="my-4">
+    {% endif %}
+
+    <form method="post">
+      {% csrf_token %}
+
+      {% for field in form %}
+      <div class="row mb-3 align-items-center">
+        <label class="col-md-4 fw-semibold">{{ field.label }}</label>
+        <div class="col-md-8">
+          {{ field }}
+          {% for error in field.errors %}
+            <div class="text-danger small mt-1">{{ error }}</div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+
+      <div class="row">
+        <div class="col-md-8 offset-md-4">
+          <button type="submit" class="btn btn-danger w-100 py-2 fw-bold">Submit request</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+{% endblock %}

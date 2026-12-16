@@ -1,0 +1,61 @@
+{% extends 'core/base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+
+  <div class="px-3 px-md-5 mt-5">
+    <h1 class="fw-bold">Find blood. Help someone today.</h1>
+    <p class="muted">Search nearby donors or create an emergency request.</p>
+
+    <div class="row text-center g-3 my-3">
+      <div class="col-md-4"><div class="soft-box p-3">
+        <h2 class="text-danger mb-0">{{ donor_count }}</h2><div class="muted">Registered Donors</div></div></div>
+      <div class="col-md-4"><div class="soft-box p-3">
+        <h2 class="text-danger mb-0">{{ fulfilled_count }}</h2><div class="muted">Requests Fulfilled</div></div></div>
+      <div class="col-md-4"><div class="soft-box p-3">
+        <h2 class="text-danger mb-0">{{ bank_count }}</h2><div class="muted">Partner Blood Banks</div></div></div>
+    </div>
+
+    <form method="get" class="row g-3 my-4">
+      <div class="col-md-3">
+        <select name="blood_group" class="form-select py-2">
+          <option value="">Blood group</option>
+          {% for g in groups %}
+            <option value="{{ g }}" {% if g == sel_group %}selected{% endif %}>{{ g }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-3">
+        <select name="district" class="form-select py-2">
+          <option value="">District</option>
+          {% for d in districts %}
+            <option value="{{ d }}" {% if d == sel_district %}selected{% endif %}>{{ d }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-3">
+        <input type="text" name="upazila" value="{{ sel_upazila }}" class="form-control py-2" placeholder="Upazila / Thana">
+      </div>
+      <div class="col-md-3">
+        <button type="submit" class="btn btn-danger w-100 py-2 fw-bold">Search donors</button>
+      </div>
+    </form>
+
+    {% for d in donors %}
+      <div class="soft-box donor-card d-flex align-items-center">
+        <div class="blood-badge">{{ d.blood_group }}</div>
+        <div class="ms-3 flex-grow-1">
+          <div class="fw-bold">{{ d.name }} • {{ d.upazila }}, {{ d.district }}</div>
+          <div class="muted">{{ d.area }} • {{ d.mobile }}</div>
+        </div>
+        {% if d.available %}
+          <span class="available">Available</span>
+        {% else %}
+          <span class="muted">Unavailable</span>
+        {% endif %}
+      </div>
+    {% empty %}
+      <p class="muted">No donors found.</p>
+    {% endfor %}
+  </div>
+
+{% endblock %}

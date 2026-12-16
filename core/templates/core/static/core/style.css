@@ -1,0 +1,60 @@
+:root {
+  --bl-red: #B3162D;
+  --bl-bg: #ffffff;
+  --bl-surface: #f7f8fb;
+  --bl-text: #0f1f3d;
+  --bl-muted: #6b7280;
+  --bl-hero: #FAF6F3;
+  --bl-th: #0f1f3d;
+}
+
+[data-bs-theme="dark"] {
+  --bl-bg: #121417;
+  --bl-surface: #1c2026;
+  --bl-text: #e8eaed;
+  --bl-muted: #9aa3af;
+  --bl-hero: #1a1d22;
+  --bl-th: #2b313a;
+}
+
+body { font-family: 'Segoe UI', sans-serif; background: var(--bl-bg); color: var(--bl-text); }
+
+/* লাল navbar */
+.topbar { background: var(--bl-red); padding: 14px 0; }
+.topbar .brand { color: #fff; font-weight: 700; font-size: 22px; text-decoration: none; }
+.topbar a.link { color: #fff; font-size: 15px; margin-left: 18px; text-decoration: none; }
+.topbar a.link:hover { text-decoration: underline; }
+.theme-btn {
+  margin-left: 18px; background: transparent; color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 20px;
+  padding: 3px 12px; font-size: 14px; cursor: pointer;
+}
+.theme-btn:hover { background: rgba(255, 255, 255, 0.15); }
+
+.hero { background: var(--bl-hero); border-radius: 12px; }
+
+.soft-box, .form-control, .form-select {
+  background: var(--bl-surface);
+  color: var(--bl-text);
+  border: 0;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+.form-control::placeholder { color: var(--bl-muted); }
+
+.donor-card { padding: 16px; margin-bottom: 14px; }
+.blood-badge {
+  width: 46px; height: 46px; border-radius: 50%;
+  background: #dc3545; color: #fff; font-weight: 700; font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+}
+.available { color: #1a9d5c; font-weight: 600; font-size: 14px; }
+.muted { color: var(--bl-muted); font-size: 13px; }
+
+.stock-table { background: var(--bl-surface); border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.12); overflow: hidden; }
+.stock-table .table { --bs-table-bg: transparent; --bs-table-color: var(--bl-text); }
+.stock-table th { background: var(--bl-th); color: #fff; font-weight: 600; padding: 12px 16px; }
+.stock-table td { padding: 12px 16px; vertical-align: middle; }
+.badge-low { background: #dc3545; color: #fff; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+.badge-ok { background: #1a9d5c; color: #fff; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+.badge-expired { background: #6b7280; color: #fff; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }

@@ -1,0 +1,25 @@
+{% extends 'core/base.html' %}
+{% block title %}Home{% endblock %}
+{% block content %}
+
+  <section class="hero text-center py-5 mt-2">
+    <div class="container py-4">
+      <h1 class="display-4 fw-bold" style="color:#dc3545">Save a Life Today</h1>
+      <p class="lead">Find blood donors near you and check live blood stock.</p>
+      <a href="{% url 'dashboard' %}" class="btn btn-danger btn-lg me-2">Find Donor</a>
+      <a href="{% url 'request_blood' %}" class="btn btn-outline-danger btn-lg">Request Blood</a>
+    </div>
+  </section>
+
+  <div class="px-3 px-md-5 my-5">
+    <div class="row text-center g-4">
+      <div class="col-md-4"><div class="soft-box p-4">
+        <h2 class="text-danger">{{ donor_count }}</h2><p class="mb-0">Registered Donors</p></div></div>
+      <div class="col-md-4"><div class="soft-box p-4">
+        <h2 class="text-danger">{{ fulfilled_count }}</h2><p class="mb-0">Requests Fulfilled</p></div></div>
+      <div class="col-md-4"><div class="soft-box p-4">
+        <h2 class="text-danger">{{ bank_count }}</h2><p class="mb-0">Partner Blood Banks</p></div></div>
+    </div>
+  </div>
+
+{% endblock %}
